@@ -46,3 +46,12 @@ untracked `tools/cluster.env`, template `cluster.env.example`) into `mirror/` an
 from them: every latest answer at its final grade, answers of deleted jobs from their frozen
 observations. `tools/make_archive.sh` then packs `data/` into the release archive and writes
 `DATA_SHA256SUMS`.
+
+The cluster no longer keeps these run directories unpacked: they sit on a file-count quota. The
+paper's run roots (`llr40-*`, `llr40-blind-*`, `harness20-*`, `regrade-nov-*`) are single
+`<name>.tar.xz` files in `$CLUSTER_SCRATCH/hpcagent-bench-runs/`, listed with checksums in its
+`README-archives.md`; later runs are `<name>.tar.zst` files under `$CLUSTER_SCRATCH/archives/`, each
+folder with a `README.md`. The `frozen-observations`, `mlscale-grade` and canon-sweep sources that
+`tools/pull.sh` names are gone from the cluster; the released `data.tar.zst` and an existing
+`mirror/` hold them. To rebuild from the cluster, unpack the needed archives into a local
+`mirror/hpcagent-bench-runs/` and run `PULL=0 MIRROR=mirror ./download.sh --from-cluster`.
